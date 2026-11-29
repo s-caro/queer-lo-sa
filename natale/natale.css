@@ -1,0 +1,144 @@
+/* =========================================================
+   QUEER LO SA? — TEMA NATALIZIO 🎄🏳️‍🌈
+   ========================================================= */
+body.tema-natale { --gold: #FFD36B; --pine: #1E6B3C; --pine-dark: #0F5132; }
+
+/* atmosfera serale invernale sopra i colori della bandiera */
+.tema-natale #screen-wheel .overlay,
+.tema-natale #screen-break .overlay {
+  background: linear-gradient(to bottom, rgba(12, 10, 45, .30) 0%, rgba(12, 10, 45, .15) 35%, rgba(20, 8, 40, .45) 100%);
+}
+.tema-natale #screen-question .overlay { background: rgba(18, 6, 32, .55); }
+
+/* neve */
+#snow-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 35; }
+
+/* festone di lucine */
+#xmas-garland { position: fixed; top: 0; left: 0; right: 0; height: 50px; z-index: 36; pointer-events: none; }
+#xmas-garland svg { position: absolute; top: 0; left: 0; }
+#xmas-garland .bulb {
+  position: absolute; width: 11px; height: 16px; margin-left: -5.5px;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  background: var(--b); box-shadow: 0 0 10px 3px var(--b);
+  animation: bulbTwinkle 1.8s ease-in-out infinite;
+}
+#xmas-garland .bulb::before {
+  content: ""; position: absolute; top: -4px; left: 2.5px; width: 6px; height: 5px; border-radius: 2px; background: #2b4a37;
+}
+@keyframes bulbTwinkle { 0%, 100% { opacity: 1; } 50% { opacity: .45; box-shadow: 0 0 3px 1px var(--b); } }
+
+/* contatore e timer un po' più in basso, sotto le lucine */
+.tema-natale #question-counter { top: 46px; }
+.tema-natale .timer-container { top: 42px; }
+
+/* alberi e neve per terra (ruota e pausa) */
+.xmas-deco { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.xmas-trees { position: absolute; left: 0; right: 0; bottom: 4vh; height: 38vh; }
+.xmas-tree { position: absolute; bottom: 0; left: 3vw; height: 100%; filter: drop-shadow(0 6px 10px rgba(0,0,0,.35)); }
+.xmas-tree.flip { left: auto; right: 3vw; height: 82%; }
+.xmas-tree .tl { animation: treeLight 1.6s ease-in-out infinite; }
+@keyframes treeLight { 50% { opacity: .35; } }
+.xmas-tree .tstar { transform-origin: 50px 13px; animation: starPulse 2.2s ease-in-out infinite; filter: drop-shadow(0 0 4px #FFD36B); }
+@keyframes starPulse { 50% { transform: scale(1.18); } }
+.xmas-ground { position: absolute; left: 0; bottom: 0; width: 100%; height: 11vh; }
+
+/* cappello di Babbo Natale */
+.santa-hat { position: absolute; z-index: 1; pointer-events: none; transform: rotate(-18deg); transform-origin: 30% 80%;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,.35)); animation: hatWiggle 3.5s ease-in-out infinite; }
+.santa-hat svg { display: block; width: 100%; height: auto; }
+@keyframes hatWiggle { 50% { transform: rotate(-12deg); } }
+.logo-wrap { position: relative; display: inline-block; }
+.santa-hat.portrait { width: 17%; left: 2%; top: -14%; }
+.santa-hat.landscape { display: block; }
+@media (orientation: portrait) { .santa-hat.landscape { display: none; } }
+
+/* ---------- RUOTA: ghirlanda, lucine, stella, pallina ---------- */
+.tema-natale .wheel-wrap::before {
+  content: ""; position: absolute; inset: -24px; border-radius: 50%; z-index: 0;
+  background:
+    radial-gradient(circle at 50% 50%, transparent 0 calc(50% - 26px), #0c3f24 calc(50% - 25px), transparent calc(50% - 23px)),
+    repeating-conic-gradient(#1E6B3C 0deg 3deg, #145a33 3deg 6deg, #2a8048 6deg 8deg);
+  -webkit-mask: radial-gradient(circle, transparent 0 calc(50% - 24px), #000 calc(50% - 23px));
+          mask: radial-gradient(circle, transparent 0 calc(50% - 24px), #000 calc(50% - 23px));
+  box-shadow: 0 18px 50px rgba(0,0,0,.55);
+}
+.tema-natale #wheel-canvas { z-index: 1; box-shadow: 0 0 0 5px #fff, 0 0 0 8px var(--gold); }
+.tema-natale .wheel-wrap.landed #wheel-canvas { animation: landedGlowXmas .5s ease-in-out 3; }
+@keyframes landedGlowXmas { 50% { box-shadow: 0 0 0 5px #fff, 0 0 0 8px var(--cat), 0 0 70px 20px var(--cat); } }
+
+.tema-natale .wheel-lights { inset: -12px; }
+.tema-natale .wheel-lights span { width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; opacity: 1; }
+.tema-natale .wheel-lights span:nth-child(5n+1) { background: #D52D00; box-shadow: 0 0 10px 3px #D52D00; }
+.tema-natale .wheel-lights span:nth-child(5n+2) { background: #FF9A56; box-shadow: 0 0 10px 3px #FF9A56; }
+.tema-natale .wheel-lights span:nth-child(5n+3) { background: #ffffff; box-shadow: 0 0 10px 3px #ffffff; }
+.tema-natale .wheel-lights span:nth-child(5n+4) { background: #D362A4; box-shadow: 0 0 10px 3px #D362A4; }
+.tema-natale .wheel-lights span:nth-child(5n+5) { background: #A30262; box-shadow: 0 0 10px 3px #A30262; }
+
+/* puntatore a stella cometa */
+.tema-natale .pointer { width: 64px; height: 64px; margin-left: -32px; top: -44px; transform-origin: 50% 40%;
+  filter: drop-shadow(0 0 8px rgba(255, 211, 107, .9)) drop-shadow(0 4px 4px rgba(0,0,0,.4)); }
+.tema-natale .pointer::before {
+  background: linear-gradient(160deg, #fff6c9, #FFD36B 45%, #e0a23a);
+  clip-path: polygon(50% 0%, 61% 32%, 96% 34%, 68% 55%, 79% 90%, 50% 70%, 21% 90%, 32% 55%, 4% 34%, 39% 32%);
+}
+.tema-natale .pointer::after { width: 4px; height: 26px; margin-left: -2px; top: 54px; border-radius: 2px; background: linear-gradient(#FFD36B, transparent); }
+
+/* pulsante centrale = pallina di Natale */
+.tema-natale .hub {
+  background: radial-gradient(circle at 34% 28%, #ffd0b0 0 6%, #FF9A56 14%, #D52D00 48%, #8e1a06 100%);
+  border: 4px solid var(--gold); overflow: visible;
+}
+.tema-natale .hub::before {
+  content: ""; position: absolute; left: 50%; top: -15%; width: 26%; height: 14%; transform: translateX(-50%);
+  background: linear-gradient(90deg, #b8862c, #ffe29a, #b8862c); border-radius: 3px 3px 1px 1px;
+}
+
+/* ---------- RIVELAZIONE CATEGORIA: pacchetto regalo ---------- */
+.tema-natale .cat-reveal-card { box-shadow: 0 0 0 8px #fff, 0 0 0 14px var(--gold), 0 30px 80px rgba(0,0,0,.6); }
+.tema-natale .cat-reveal-card::before {
+  content: "🎀"; position: absolute; left: 50%; top: -0.55em; transform: translateX(-50%);
+  font-size: clamp(3rem, 8vw, 5rem); line-height: 1; filter: drop-shadow(0 4px 6px rgba(0,0,0,.35));
+}
+
+/* ---------- DOMANDA ---------- */
+.tema-natale .category-pill { box-shadow: 0 8px 24px rgba(0,0,0,.35), 0 0 0 4px #fff, 0 0 0 7px var(--gold); }
+.tema-natale .option { border-color: #fff; background: rgba(10, 30, 20, .62); }
+.tema-natale .option.correct { box-shadow: 0 0 0 6px rgba(255, 211, 107, .55), 0 0 40px 10px rgba(46,204,113,.6); }
+
+/* ---------- PAUSA ---------- */
+@media (orientation: landscape) {
+  .tema-natale .break-content { margin-top: 33vh; }
+  .tema-natale #break-timer { margin-bottom: 10px; }
+  .tema-natale #screen-break .qr.small { width: min(40vw, 27vh); }
+  .tema-natale .break-text { margin-top: 10px; }
+}
+.xmas-break-title { font-size: clamp(1.6rem, 4.5vw, 2.6rem); font-weight: 700; text-shadow: 0 3px 10px rgba(0,0,0,.6); margin-bottom: 4px; }
+
+/* ---------- TELEFONO ---------- */
+@media (orientation: portrait) {
+  .tema-natale #screen-wheel, .tema-natale #screen-break { background-image:
+      radial-gradient(ellipse 80% 40% at 20% 30%, rgba(255,255,255,.18), transparent 70%),
+      linear-gradient(165deg, #6e1a08 0%, #b2501f 22%, #c98a74 40%, #b06a96 58%, #7a2a64 76%, #3c0b33 100%); }
+  .xmas-trees { height: 17vh; bottom: 3vh; }
+  .xmas-ground { height: 7vh; }
+  .tema-natale .wheel-wrap::before { inset: -16px; }
+  .tema-natale .wheel-lights { inset: -8px; }
+  .tema-natale .wheel-lights span { width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; }
+  .tema-natale .wheel-content { padding-top: 7vh; }
+  .tema-natale .break-content { padding-top: 7vh; }
+  .tema-natale #screen-question .content { padding-top: 110px; }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .xmas-trees { height: 34vh; }
+  .tema-natale .pointer { width: 40px; height: 40px; margin-left: -20px; top: -28px; }
+  .tema-natale .pointer::after { display: none; }
+  .tema-natale .wheel-wrap::before { inset: -14px; }
+  .tema-natale .wheel-lights { inset: -7px; }
+  .tema-natale #question-counter { top: 34px; }
+  .tema-natale .timer-container { top: 32px; }
+  .tema-natale .break-content { margin-top: 27vh; }
+  .xmas-break-title { font-size: 1.05rem; margin-bottom: 0; }
+  .tema-natale #break-timer { font-size: 2.5rem; margin-bottom: 4px; }
+  .tema-natale #screen-break .qr.small { width: 24vh; }
+  .tema-natale .break-text { font-size: .9rem; margin-top: 4px; }
+}

@@ -3,6 +3,9 @@
    ========================================================= */
 
 // ---------------- IMPOSTAZIONI ----------------
+// Tema grafico opzionale (es. natale/natale.js): può definire colori, icone e suoni.
+const TEMA = window.TEMA || {};
+
 const CONFIG = {
   QUESTION_TIMER_SECONDS: 15,
   ROUNDS: 3,                // numero di set (tra un set e l'altro c'è la pausa)
@@ -332,7 +335,8 @@ const Music = (() => {
 function normalizeQuizData(rawData) {
   return Object.fromEntries(Object.entries(rawData).map(([category, questions], index) => {
     const meta = categoryMeta[category] || { color: FALLBACK_COLORS[index % FALLBACK_COLORS.length], icon: "❓" };
-    return [category, { color: meta.color, icon: meta.icon, q: questions }];
+    const color = TEMA.colori ? TEMA.colori[index % TEMA.colori.length] : meta.color;
+    return [category, { color, icon: meta.icon, q: questions }];
   }));
 }
 
@@ -568,7 +572,7 @@ function onWheelLanded(item) {
     $('cat-reveal-name').textContent = item.category.toUpperCase();
     const cr = $('cat-reveal');
     cr.classList.remove('show'); void cr.offsetWidth; cr.classList.add('show');
-    Sfx.fanfare();
+    (TEMA.fanfara && !Sfx.muted ? TEMA.fanfara : Sfx.fanfare)();
     setTimeout(() => Fx.burst(innerWidth / 2, innerHeight / 2, 90, 1.1), 350);
 
     setTimeout(() => {
@@ -672,7 +676,7 @@ function revealAnswer() {
     // nessuna risposta evidenziata: la soluzione la dà Coatta Vegana a voce
     const hb = $('host-answer');
     hb.classList.remove('show'); void hb.offsetWidth; hb.classList.add('show');
-    Sfx.fanfare();
+    (TEMA.fanfara && !Sfx.muted ? TEMA.fanfara : Sfx.fanfare)();
     phase = 'q-revealed';
     return;
   }
@@ -851,7 +855,7 @@ const formatBreakTime = s => `${String(Math.floor(s / 60)).padStart(2, '0')}:${S
 
 function buildHearts() {
   const box = $('floating-hearts'); box.innerHTML = '';
-  const icons = ['💖', '🧡', '🤍', '💗', '💜', '✨', '🌈'];
+  const icons = TEMA.iconePausa || ['💖', '🧡', '🤍', '💗', '💜', '✨', '🌈'];
   for (let i = 0; i < 22; i++) {
     const s = document.createElement('span');
     s.textContent = icons[i % icons.length];
