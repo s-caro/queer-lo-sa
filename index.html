@@ -11,13 +11,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=15">
+<link rel="stylesheet" href="style.css?v=16">
 <script>
   // ===== TEMA NATALIZIO =====  true = attivo, false = spento.
   // (sul ramo "natale" è true; si può provare anche aggiungendo ?tema=natale all'indirizzo)
   window.TEMA_NATALE = false;
   if (window.TEMA_NATALE || /[?&]tema=natale/.test(location.search))
-    document.write('<link rel="stylesheet" href="natale/natale.css?v=15"><script src="natale/domande-natale.js?v=15"><\/script><script src="natale/natale.js?v=15"><\/script>');
+    document.write('<link rel="stylesheet" href="natale/natale.css?v=16"><script src="natale/domande-natale.js?v=16"><\/script><script src="natale/natale.js?v=16"><\/script>');
 </script>
 </head>
 <body>
@@ -104,6 +104,7 @@
   <button class="admin-btn" onclick="jumpToQuestion()">Elenco domande…</button>
   <button class="admin-btn" onclick="goToBreak()">Vai in pausa</button>
   <button class="admin-btn" id="end-break-btn" onclick="endBreak()">Fine pausa</button>
+  <button class="admin-btn" id="tune-btn" onclick="toggleCategoryTune()" title="Musichetta quando esce la categoria">🎶 Musichetta categoria: sì</button>
   <button class="admin-btn" id="mute-btn" onclick="toggleMute()" title="Audio effetti (M)">🔊</button>
   <button class="admin-btn" onclick="toggleFullscreen()" title="Schermo intero (F)">⛶</button>
 </div>
@@ -136,8 +137,8 @@
 </div>
 <div id="toast" class="toast"></div>
 
-<script src="data/domande.js?v=15"></script>
-<script src="data/musica.js?v=15"></script>
-<script src="app.js?v=15"></script>
+<script src="data/domande.js?v=16"></script>
+<script src="data/musica.js?v=16"></script>
+<script src="app.js?v=16"></script>
 </body>
 </html>
