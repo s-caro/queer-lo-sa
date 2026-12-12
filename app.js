@@ -572,7 +572,7 @@ function onWheelLanded(item) {
     $('cat-reveal-name').textContent = item.category.toUpperCase();
     const cr = $('cat-reveal');
     cr.classList.remove('show'); void cr.offsetWidth; cr.classList.add('show');
-    (TEMA.fanfara && !Sfx.muted ? TEMA.fanfara : Sfx.fanfare)();
+    if (categoryTuneOn) (TEMA.fanfara && !Sfx.muted ? TEMA.fanfara : Sfx.fanfare)();
     setTimeout(() => Fx.burst(innerWidth / 2, innerHeight / 2, 90, 1.1), 350);
 
     setTimeout(() => {
@@ -1064,6 +1064,19 @@ $('question-list').addEventListener('click', e => {
 function toggleMenu(force) {
   document.body.classList.toggle('menu-open', force);
 }
+
+// musichetta quando la ruota sceglie la categoria (Jingle Bells a Natale): sì/no, ricordata nel browser
+let categoryTuneOn = (() => { try { return localStorage.getItem('queerlosa-musichetta') !== 'no'; } catch (e) { return true; } })();
+function updateTuneButton() {
+  const b = $('tune-btn'); if (b) b.textContent = categoryTuneOn ? '🎶 Musichetta categoria: sì' : '🎶 Musichetta categoria: no';
+}
+function toggleCategoryTune() {
+  categoryTuneOn = !categoryTuneOn;
+  try { localStorage.setItem('queerlosa-musichetta', categoryTuneOn ? 'si' : 'no'); } catch (e) {}
+  updateTuneButton();
+  showToast(categoryTuneOn ? 'Musichetta alla scelta della categoria: attiva' : 'Musichetta alla scelta della categoria: spenta');
+}
+document.addEventListener('DOMContentLoaded', updateTuneButton);
 
 function toggleMute() {
   const m = Sfx.toggle();
