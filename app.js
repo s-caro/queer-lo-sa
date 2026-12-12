@@ -938,7 +938,7 @@ function openQuestionList(focusIndex) {
     const opts = q.o.map(o => `<li>${escapeHtml(o)}</li>`).join('');
     const song = isMusic(item) ? `<div class="ql-song"><button class="ql-play" data-i="${i}">▶ Ascolta lo spezzone</button></div>` : '';
     card.innerHTML = `
-      <div class="ql-head"><span class="ql-num">${i + 1}</span><span class="ql-cat">${meta.icon} ${escapeHtml(item.category)}</span>
+      <div class="ql-head"><span class="ql-num">${i + 1}</span><span class="ql-cat">${meta.icon} ${escapeHtml(item.category)}${q.natale ? ' · 🎄' : ''}</span>
         ${i >= questionsAsked ? `<button class="ql-swap" data-i="${i}" title="Sostituisci con un'altra domanda">↻ Sostituisci</button>` : ''}
         <button class="ql-go" data-i="${i}">Vai ▸</button></div>
       <div class="ql-q">${escapeHtml(q.q)}</div>${song}<ul class="ql-opts">${opts}</ul>`;
@@ -1002,7 +1002,7 @@ function showReplaceQuestions(cat) {
     <div class="qr-list">${cands.map((q, k) => {
       const music = cat === CONFIG.MUSIC_CATEGORY;
       return `<div class="ql-card" style="--c:${meta.color}">
-        <div class="ql-head"><span class="ql-cat">${meta.icon} ${escapeHtml(cat)}</span>
+        <div class="ql-head"><span class="ql-cat">${meta.icon} ${escapeHtml(cat)}${q.natale ? ' · 🎄' : ''}</span>
           <button class="ql-go qr-pick" data-k="${k}">Scegli questa ✓</button></div>
         <div class="ql-q">${escapeHtml(q.q)}</div>
         ${music ? `<div class="ql-song"><button class="ql-play" data-k="${k}">▶ Ascolta lo spezzone</button></div>` : ''}
@@ -1239,8 +1239,10 @@ $('settings').addEventListener('input', updateSettingsSummary);
    AVVIO
    ========================================================= */
 (function start() {
-  const raw = Object.assign({}, window.QUIZ_DATA || {});
+  let raw = Object.assign({}, window.QUIZ_DATA || {});
   if (Array.isArray(window.MUSIC_DATA) && window.MUSIC_DATA.length) raw[CONFIG.MUSIC_CATEGORY] = window.MUSIC_DATA;
+  if (TEMA.preparaDati) raw = TEMA.preparaDati(raw) || raw;          // es. domande di Natale
+  if (TEMA.fisse) CONFIG.FIXED = { ...TEMA.fisse };                    // posizioni fisse del tema
   if (!Object.keys(raw).length) { alert('Nessuna domanda trovata: controlla data/domande.js'); return; }
   RAW_DATA = raw;
   loadSettings();
