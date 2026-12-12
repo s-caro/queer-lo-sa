@@ -18,6 +18,17 @@
     });
   }
   window.TEMA = {
+    // niente «Coatta vegana» a Natale; solo la Musica ha una posizione fissa
+    fisse: { 'Musica': 7 },
+    preparaDati(raw) {
+      const out = { ...raw };
+      delete out['Coatta vegana'];
+      for (const [cat, qs] of Object.entries(window.QUIZ_NATALE || {}))
+        out[cat] = (out[cat] || []).concat(qs);
+      if (Array.isArray(window.MUSIC_NATALE))
+        out['Musica'] = (out['Musica'] || []).concat(window.MUSIC_NATALE);
+      return out;
+    },
     // spicchi: arancio-rosso, verde abete, magenta, oro, verde scuro, rosa
     colori: ['#C62A0E', '#1E6B3C', '#A30262', '#C98A1E', '#0F5132', '#C24D8F'],
     iconePausa: ['🎄', '❄️', '🎁', '⭐', '💖', '🧡', '🤍', '💗', '🔔', '🍪'],
