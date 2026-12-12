@@ -162,7 +162,7 @@ window.QUIZ_DATA = {
   {
    "q": "Quale simbolo è storicamente associato al lesbismo?",
    "o": [
-    "A - Il cuore",
+    "A - Il cuore sacro",
     "B - La corona",
     "C - La doppia ascia",
     "D - La doppia spada"
@@ -181,7 +181,7 @@ window.QUIZ_DATA = {
    "a": "C - Audre Lorde"
   },
   {
-   "q": "Quale attivista e scrittrice trans ha scritto il romanzo Stone Butch Blues, importante per la cultura queer e lesbica?",
+   "q": "Quale attivista e scrittrice ha scritto il romanzo Stone Butch Blues, importante per la cultura queer e lesbica?",
    "o": [
     "A - Janet Mock",
     "B - Kate Bornstein",
@@ -898,9 +898,9 @@ window.QUIZ_DATA = {
    "q": "Con quale DJ ebbe una relazione Lindsay Lohan nel 2008?",
    "o": [
     "A - Samantha Ronson",
-    "B - Paris Hilton",
+    "B - Maya Jane Coles",
     "C - Mark Ronson",
-    "D - Ruby Rose"
+    "D - Honey Dijon"
    ],
    "a": "A - Samantha Ronson"
   },
@@ -918,7 +918,7 @@ window.QUIZ_DATA = {
    "q": "Con quale artista ha avuto una relazione Lily-Rose Depp?",
    "o": [
     "A - Kehlani",
-    "B - Billie Eilish",
+    "B - Stella Maxwell",
     "C - Halsey",
     "D - 070 Shake"
    ],
@@ -1021,7 +1021,7 @@ window.QUIZ_DATA = {
   {
    "q": "Quale film del 2019 diretto da Céline Sciamma è ambientato su un'isola francese nel XVIII secolo?",
    "o": [
-    "A - Ammonite",
+    "A - Portrait of a Lady on Fire",
     "B - Portrait de la jeune fille en feu",
     "C - Vita & Virginia",
     "D - Colette"
@@ -1079,7 +1079,7 @@ window.QUIZ_DATA = {
    "a": "D - Patricia Highsmith"
   },
   {
-   "q": "Quale film lesbico contemporaneo ha vinto la Palma d'Oro al Festival di Cannes nel 2013?",
+   "q": "Quale film lesbo contemporaneo ha vinto la Palma d'Oro al Festival di Cannes nel 2013?",
    "o": [
     "A - Blue Is the Warmest Color",
     "B - Portrait of a Lady on Fire",
@@ -1182,11 +1182,11 @@ window.QUIZ_DATA = {
    "q": "In Bottoms (2023), cosa fondano PJ e Josie per conquistare le cheerleader?",
    "o": [
     "A - Un giornalino scolastico",
-    "B - Un club di autodifesa (un fight club)",
+    "B - Un fight club",
     "C - Una band punk",
     "D - Una squadra di football"
    ],
-   "a": "B - Un club di autodifesa (un fight club)"
+   "a": "B - Un fight club"
   }
  ],
  "Geografia": [
@@ -1216,7 +1216,7 @@ window.QUIZ_DATA = {
     "A - Spazi esclusivamente urbani",
     "B - Spazi esclusivamente politici",
     "C - Luoghi dove le identità LGBTQ+ possono esprimersi e creare comunità",
-    "D - Solo spazi virtuali online queer"
+    "D - Spazi virtuali online queer"
    ],
    "a": "C - Luoghi dove le identità LGBTQ+ possono esprimersi e creare comunità"
   },
@@ -1588,9 +1588,9 @@ window.QUIZ_DATA = {
    "q": "Quale artista è spesso chiamata 'mother' dalla comunità LGBTQ+ online?",
    "o": [
     "A - Lady Gaga",
-    "B - Taylor Swift",
+    "B - Billie Eilish",
     "C - Doja Cat",
-    "D - Nicki Minaj"
+    "D - Madonna"
    ],
    "a": "A - Lady Gaga"
   },
@@ -1750,7 +1750,7 @@ window.QUIZ_DATA = {
     "A - È una poliziotta",
     "B - Fa la culturista",
     "C - Gestisce una palestra",
-    "D - Fa la camionista"
+    "D - è una chef"
    ],
    "a": "C - Gestisce una palestra"
   },
@@ -1929,7 +1929,7 @@ window.QUIZ_DATA = {
   "a": "C - 1 novembre"
  },
  {
-  "q": "Il tofu se fa cagliando...",
+  "q": "Il tofu si fa cagliando...",
   "o": [
    "A - Il latte di mandorla",
    "B - Il latte di cocco",
@@ -1962,11 +1962,11 @@ window.QUIZ_DATA = {
   "q": "Il colorante rosso E120 (carminio) da dove arriva?",
   "o": [
    "A - Dal petrolio",
-   "B - Da un insetto, la cocciniglia",
+   "B - Da un insetto",
    "C - Dalla barbabietola",
    "D - Dal pomodoro"
   ],
-  "a": "B - Da un insetto, la cocciniglia"
+  "a": "B - Da un insetto"
  },
  {
   "q": "Perché certi vini NON sono vegani?",
@@ -1991,12 +1991,12 @@ window.QUIZ_DATA = {
  {
   "q": "Per assorbire meglio il ferro dei legumi, a che li abbini?",
   "o": [
-   "A - Alla vitamina C (es. limone)",
+   "A - Alla vitamina C",
    "B - Al tè",
    "C - Al caffè",
    "D - Al latte"
   ],
-  "a": "A - Alla vitamina C (es. limone)"
+  "a": "A - Alla vitamina C"
  },
  {
   "q": "Il tahin è una crema di...",
